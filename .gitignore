@@ -4,7 +4,6 @@
 /android/.gradle/
 /android/build/
 /android/app/build/
-/design/
 *.log
 *.pid
 design-qa-*.png
