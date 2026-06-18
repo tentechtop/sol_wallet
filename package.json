@@ -1,0 +1,38 @@
+{
+  "name": "poswallet",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "android:install:release": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install-android-release.ps1",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "test": "node --test --import tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~5.0.5",
+    "@noble/ciphers": "^2.2.0",
+    "@noble/hashes": "^1.8.0",
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "bs58": "^6.0.0",
+    "expo": "~53.0.0",
+    "expo-camera": "~16.1.11",
+    "expo-clipboard": "~7.1.5",
+    "qrcode": "^1.5.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-native": "0.79.6",
+    "react-native-web": "^0.20.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "~19.0.10",
+    "playwright": "^1.61.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.8.3"
+  }
+}

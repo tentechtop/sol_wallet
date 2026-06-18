@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "SOL",
+    "slug": "asset-console",
+    "version": "0.1.0",
+    "icon": "./assets/solana-wallet-icon.png",
+    "splash": {
+      "image": "./assets/sol-splash-poster.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#090A0C"
+    },
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.assetconsole.mobile",
+      "permissions": [
+        "CAMERA"
+      ],
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/solana-wallet-icon.png",
+        "backgroundColor": "#090A0C"
+      },
+      "splash": {
+        "image": "./assets/sol-splash-poster.png",
+        "resizeMode": "cover",
+        "backgroundColor": "#090A0C"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.assetconsole.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "用于扫描收款地址和合约部署请求二维码。",
+        "NSLocalNetworkUsageDescription": "用于从本地开发环境读取合约部署请求。",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "extra": {
+      "defaultRpcUrl": "http://101.35.87.31:8899"
+    }
+  }
+}
