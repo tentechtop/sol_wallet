@@ -19,6 +19,7 @@ import { AssetsScreen } from "./src/screens/AssetsScreen";
 import { ContractsScreen } from "./src/screens/ContractsScreen";
 import { DEFAULT_RPC_URL, LOCAL_RPC_URL, PUBLIC_VALIDATOR_RPC_URL } from "./src/config/rpc";
 import { isDeployRequestQRCode } from "./src/domain/deployRequest";
+import { FeatureScreen, featureBottomTab, type FeatureKey } from "./src/screens/FeatureScreen";
 import { NodeScreen } from "./src/screens/NodeScreen";
 import { DeployRequestScreen } from "./src/screens/DeployRequestScreen";
 import { PrivacyScreen } from "./src/screens/PrivacyScreen";
@@ -36,10 +37,14 @@ import {
   type StoredWalletRecord
 } from "./src/utils/walletStorage";
 
-type TabKey = "assets" | "transfer" | "stake" | "privacy" | "audit" | "contracts" | "node" | "account" | "deploy";
+type TabKey = "assets" | "transfer" | "stake" | "privacy" | "audit" | "contracts" | "node" | "account" | "deploy" | "feature";
+
+type BottomTabKey = "assets" | "privacy" | "contracts" | "dpos" | "account";
 
 export default function App(): React.JSX.Element {
   const [activeTab, setActiveTab] = useState<TabKey>("assets");
+  const [activeFeature, setActiveFeature] = useState<FeatureKey>("global-search");
+  const [featureReturnTab, setFeatureReturnTab] = useState<TabKey>("assets");
   const [rpcUrl, setRpcUrl] = useState(DEFAULT_RPC_URL);
   const [seed, setSeed] = useState("");
   const [pendingTransferDestination, setPendingTransferDestination] = useState("");
@@ -146,6 +151,14 @@ export default function App(): React.JSX.Element {
     ]);
   }, [wallet.clearSuccessNotice, wallet.successNotice]);
 
+  function openFeature(featureKey: FeatureKey, returnTab: TabKey): void {
+    setActiveFeature(featureKey);
+    setFeatureReturnTab(returnTab === "feature" ? "assets" : returnTab);
+    setActiveTab("feature");
+  }
+
+  const activeBottomTab = resolveActiveBottomTab(activeTab, activeFeature);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar backgroundColor={appTheme.colors.appBackground} barStyle="dark-content" />
@@ -178,6 +191,7 @@ export default function App(): React.JSX.Element {
               nodeStatus={wallet.nodeStatus}
               onOpenAccount={() => setActiveTab("account")}
               onOpenContracts={() => setActiveTab("contracts")}
+              onOpenFeature={(featureKey) => openFeature(featureKey, "assets")}
               onOpenPrivacy={() => setActiveTab("privacy")}
               onOpenStake={() => setActiveTab("stake")}
               onOpenTransfer={() => setActiveTab("transfer")}
@@ -267,8 +281,13 @@ export default function App(): React.JSX.Element {
             <ContractsScreen
               contractPrograms={wallet.contractPrograms}
               isBusy={wallet.isBusy}
+              onOpenFeature={(featureKey) => openFeature(featureKey, "contracts")}
               onRefresh={() => wallet.refreshWallet()}
             />
+          ) : null}
+
+          {walletReady && activeTab === "feature" ? (
+            <FeatureScreen featureKey={activeFeature} onBack={() => setActiveTab(featureReturnTab)} />
           ) : null}
 
           {walletReady && activeTab === "node" ? (
@@ -284,6 +303,7 @@ export default function App(): React.JSX.Element {
               onRefresh={wallet.refreshNodeDiagnostics}
               onRegisterLocalValidator={wallet.registerLocalValidator}
               currentAccountAddress={wallet.account.address}
+              onOpenFeature={(featureKey) => openFeature(featureKey, "node")}
               onStakeValidator={wallet.stakeValidator}
               onUseLocalRpc={() => setRpcUrl(LOCAL_RPC_URL)}
               onUsePublicRpc={() => setRpcUrl(PUBLIC_VALIDATOR_RPC_URL)}
@@ -297,6 +317,7 @@ export default function App(): React.JSX.Element {
             <AccountScreen
               currentAccountAddress={wallet.account.address}
               onForgetWallet={handleForgetWallet}
+              onOpenFeature={(featureKey) => openFeature(featureKey, "account")}
               onResetWallet={handleResetWallet}
               onSwitchWallet={handleSwitchWallet}
               storedWallets={storedWallets}
@@ -306,33 +327,52 @@ export default function App(): React.JSX.Element {
 
         {walletReady ? (
           <View style={styles.tabBar}>
-            <TabButton active={activeTab === "assets" || activeTab === "transfer" || activeTab === "stake"} icon="grid" label="资产" onPress={() => setActiveTab("assets")} />
+            <TabButton active={activeBottomTab === "assets"} icon="grid" label="资产" onPress={() => setActiveTab("assets")} />
             <TabButton
-              active={activeTab === "privacy" || activeTab === "audit"}
+              active={activeBottomTab === "privacy"}
               icon="shield-outline"
               iconFamily="material"
               label="隐私"
               onPress={() => setActiveTab("privacy")}
             />
             <TabButton
-              active={activeTab === "contracts" || activeTab === "deploy"}
+              active={activeBottomTab === "contracts"}
               icon="code-braces"
               iconFamily="material"
               label="合约"
               onPress={() => setActiveTab("contracts")}
             />
             <TabButton
-              active={activeTab === "node"}
+              active={activeBottomTab === "dpos"}
               icon="share-2"
               label="DPoS"
               onPress={() => setActiveTab("node")}
             />
-            <TabButton active={activeTab === "account"} icon="user" label="账户" onPress={() => setActiveTab("account")} />
+            <TabButton active={activeBottomTab === "account"} icon="user" label="账户" onPress={() => setActiveTab("account")} />
           </View>
         ) : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
+}
+
+function resolveActiveBottomTab(activeTab: TabKey, activeFeature: FeatureKey): BottomTabKey {
+  if (activeTab === "privacy" || activeTab === "audit") {
+    return "privacy";
+  }
+  if (activeTab === "contracts" || activeTab === "deploy") {
+    return "contracts";
+  }
+  if (activeTab === "node" || activeTab === "stake") {
+    return "dpos";
+  }
+  if (activeTab === "account") {
+    return "account";
+  }
+  if (activeTab === "feature") {
+    return featureBottomTab(activeFeature);
+  }
+  return "assets";
 }
 
 function TabButton(props: {

@@ -1,38 +1,24 @@
-# Design QA
+# SOL Professional Neon Design QA
 
-## Reference
+final result: passed
 
-- 目标方向：`第一张图的信息排版 + 第二张图的整体深色风格`
-- 重点约束：
-  - 黑色全局背景、深色信息卡、白色主文字、绿色/紫色状态强调
-  - 资产首页保留顶部品牌、状态条、总资产、透明/隐私分区、快捷操作、最近活动、底部四栏导航
-  - App 安装图标替换为新的 Solana 风格黑底渐变图标
+## Scope
 
-## Prototype Captures
+- Assets home, wallet setup, contracts, DPoS, account, RWA feature template, and transfer confirmation modal were checked against the professional-neon design direction.
+- All real wallet screens now use the shared Professional UI system.
+- Future product surfaces are routed through `FeatureScreen` so every planned page opens with the same visual language before bespoke business data is connected.
 
-- `F:\workSpace2029\poswallet\design-qa-home.png`
-- `F:\workSpace2029\poswallet\design-qa-wallet-home-mobile.png`
-- `F:\workSpace2029\poswallet\design-qa-transfer-mobile.png`
-- `F:\workSpace2029\poswallet\design-qa-privacy-mobile.png`
-- `F:\workSpace2029\poswallet\design-qa-node-mobile.png`
+## Evidence
 
-## Comparison Notes
+- `design/sol-professional-neon/qa-current-assets-compact.png`
+- `design/sol-professional-neon/qa-current-wallet-fixed.png`
+- `design/sol-professional-neon/qa-page-contracts.png`
+- `design/sol-professional-neon/qa-page-dpos.png`
+- `design/sol-professional-neon/qa-page-account.png`
+- `design/sol-professional-neon/qa-page-feature-rwa.png`
+- `design/sol-professional-neon/qa-modal-confirm-transfer.png`
 
-### Home
+## Notes
 
-- 已对齐顶部品牌区、右侧图标预览、三段式状态条、大号总资产卡、透明/隐私双分区、快捷操作行、最近活动区与底部导航。
-- 结构采用第一张图的首页排版，整体材质、配色和导航改为第二张图的深色风格。
-- 主资产区、快捷操作区、最近活动列表、底部导航均已切成统一的暗色金融工具样式。
-
-## Findings
-
-- P0: none
-- P1: none
-- P2: none
-- P3:
-  - Web 预览环境下未接入真实链上资产响应，截图里的金额仍显示为占位值 `--`。这不影响版式验收，但真实数值仍以原生运行时为准。
-  - Playwright 被用于本地截图验收；内置 Browser 插件在当前线程环境里未作为最终截图通道。
-
-## Final Result
-
-passed
+- P0/P1 visual issues fixed: homepage quick actions are visible in the first viewport, four status metrics no longer wrap into a second row, dark hero cards no longer contain white info rows, action icons are readable on black tiles, and confirmation dialogs no longer use native system chrome for primary confirmation flows.
+- Remaining P3 polish: validation-only alerts still use native alerts in a few screens. They do not block the main designed transaction, delegation, account, and deployment confirmation flows.
